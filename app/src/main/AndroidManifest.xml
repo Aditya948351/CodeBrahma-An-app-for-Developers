@@ -1,51 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.example.codebrahma">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 🔹 Internet & Notification Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- 🔹 Calendar Permissions -->
-    <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
-
     <application
-        android:name="androidx.multidex.MultiDexApplication"
+        android:name=".CodeBrahmaApp"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
         android:theme="@style/Theme.CodeBrahma"
         tools:targetApi="31">
 
-        <!-- 🔹 Firebase Cloud Messaging Service -->
         <service
-            android:name=".FCMService"
+            android:name=".utils.FCMService"
             android:enabled="true"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
 
-        <!-- 🔹 Main Activity (Entry Point) -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- 🔹 First Activity (After Login) -->
         <activity
-            android:name=".FirstActivity"
-            android:exported="false" />
-
-        <!-- 🔹 GitHub OAuth Callback Activity -->
-        <activity
-            android:name=".auth.GitHubSignInActivity"
-            android:exported="true">
+            android:name=".ui.auth.GitHubSignInActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
