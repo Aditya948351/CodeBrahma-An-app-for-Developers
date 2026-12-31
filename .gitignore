@@ -13,3 +13,5 @@
 *.properties
 .properties
 .toml
+*.jks
+keystore.properties
